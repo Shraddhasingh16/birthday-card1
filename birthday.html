@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>🎉 Happy Birthday Card 🎂</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Quicksand:wght@400;600&display=swap');
+
+  /* --- Page Layout --- */
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* vertical center */
+    align-items: center;       /* horizontal center */
+    background: linear-gradient(135deg,#fce9f1 0%, #e3f8ff 100%);
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: #444;
+    text-align: center;
+  }
+
+  /* --- Heading --- */
+  h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 4.5rem;
+    margin: 0;
+    color: #ff80ab;
+    text-shadow: 0 0 20px rgba(255,128,171,0.4);
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 15px #ffb6c1; }
+    to   { text-shadow: 0 0 30px #b2f7ef, 0 0 40px #ffb6c1; }
+  }
+
+  /* --- Balloons --- */
+  .balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 45px; height: 65px;
+    border-radius: 50%;
+    box-shadow: inset -4px -8px rgba(0,0,0,0.1);
+    animation: float 10s linear infinite;
+  }
+  .string {
+    position: absolute;
+    top: 65px; left: 50%;
+    width: 2px; height: 35px;
+    background: #777;
+    transform: translateX(-50%);
+  }
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100%{ transform: translateY(-110vh); opacity: 0; }
+  }
+  /* Pastel balloon colors/positions */
+  .balloon:nth-child(2)  { left: 10%; background: #fbb1bd; animation-delay: 0s; }
+  .balloon:nth-child(3)  { left: 20%; background: #a0e7e5; animation-delay: 2s; }
+  .balloon:nth-child(4)  { left: 30%; background: #b4f8c8; animation-delay: 4s; }
+  .balloon:nth-child(5)  { left: 40%; background: #fce1a8; animation-delay: 1s; }
+  .balloon:nth-child(6)  { left: 50%; background: #cdb4db; animation-delay: 3s; }
+  .balloon:nth-child(7)  { left: 60%; background: #ffb5a7; animation-delay: 0.5s; }
+  .balloon:nth-child(8)  { left: 70%; background: #e0aaff; animation-delay: 2.5s; }
+  .balloon:nth-child(9)  { left: 80%; background: #ffe5b4; animation-delay: 1.5s; }
+  .balloon:nth-child(10) { left: 90%; background: #caffbf; animation-delay: 3.5s; }
+
+  /* --- Fireworks --- */
+  .firework {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: transparent;
+    animation: explode 2s infinite;
+  }
+  @keyframes explode {
+    0% {
+      box-shadow: 0 0 #ffcad4, 0 0 #cdb4db, 0 0 #a0e7e5, 0 0 #b4f8c8;
+      transform: scale(0.5);
+      opacity: 1;
+    }
+    50% {
+      box-shadow:
+        -30px -30px #ffcad4,
+         30px -30px #cdb4db,
+        -30px  30px #a0e7e5,
+         30px  30px #b4f8c8,
+         0    -40px #fce1a8,
+         0     40px #e0aaff;
+      transform: scale(1.5);
+    }
+    100% { transform: scale(0.2); opacity: 0; }
+  }
+
+  /* --- Play Button --- */
+  button {
+    margin-top: 25px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff80ab;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, background 0.2s;
+  }
+  button:hover {
+    background: #ff5c8a;
+    transform: translateY(-3px);
+  }
+</style>
+</head>
+
+<body>
+  <h1>🎉 Happy Birthday Silly! 🎂</h1>
+
+  <!-- Balloons -->
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+  <div class="balloon"><div class="string"></div></div>
+
+  <!-- Fireworks -->
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+
+  <!-- Song -->
+  <audio id="bdaySong" src="birthday_song.mp3"></audio>
+  <button onclick="document.getElementById('bdaySong').play()">▶️ Play Song</button>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function launchConfetti(){
+      confetti({
+        particleCount:120,
+        spread:70,
+        origin:{y:0.6},
+        colors:['#ffcad4','#cdb4db','#a0e7e5','#b4f8c8','#fce1a8']
+      });
+    }
+    launchConfetti();
+    setInterval(launchConfetti,3500);
+  </script>
+</body>
+</html>
